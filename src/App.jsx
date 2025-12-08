@@ -11,8 +11,10 @@ import styles from "./App.module.css";
 
 function Navbar() {
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   const goHomeAndScroll = (sectionId) => {
+    setMobileMenuOpen(false); // Close menu on navigation
     navigate("/");
 
     // wait for Home to render
@@ -28,6 +30,10 @@ function Navbar() {
     }, 100);
   };
 
+  const toggleMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
   return (
     <header className={styles.navbar}>
       <button
@@ -37,7 +43,15 @@ function Navbar() {
         ATTRACT
       </button>
 
-      <div className={styles.navRight}>
+      {/* Hamburger Icon */}
+      <button className={styles.hamburger} onClick={toggleMenu} aria-label="Toggle menu">
+        <span className={styles.bar}></span>
+        <span className={styles.bar}></span>
+        <span className={styles.bar}></span>
+      </button>
+
+      {/* Desktop Menu */}
+      <div className={`${styles.navRight} ${styles.desktopMenu}`}>
         <button
           className={styles.navItem}
           onClick={() => goHomeAndScroll("shirts")}
@@ -56,6 +70,31 @@ function Navbar() {
           target="_blank"
           rel="noreferrer"
           className={styles.whatsappBtn}
+        >
+          WhatsApp
+        </a>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div className={`${styles.mobileMenu} ${mobileMenuOpen ? styles.open : ""}`}>
+        <button className={styles.closeBtn} onClick={toggleMenu}>&times;</button>
+        <button
+          className={styles.mobileNavItem}
+          onClick={() => goHomeAndScroll("shirts")}
+        >
+          Shirts
+        </button>
+        <button
+          className={styles.mobileNavItem}
+          onClick={() => goHomeAndScroll("about")}
+        >
+          About
+        </button>
+        <a
+          href="https://wa.me/919004909051"
+          target="_blank"
+          rel="noreferrer"
+          className={styles.whatsappBtnMobile}
         >
           WhatsApp
         </a>
